@@ -1,16 +1,9 @@
 name: Test
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
-
+on: push
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     name: Test on Node
 
@@ -23,6 +16,6 @@ jobs:
       - name: Install Node dependencies
         run: yarn --frozen-lockfile
 
-      - run: pushd example && yarn && popd 
+      - run: pushd example && yarn && popd
       - run: yarn lint
       - run: yarn build
